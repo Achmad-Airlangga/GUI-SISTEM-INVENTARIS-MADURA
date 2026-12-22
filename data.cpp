@@ -134,7 +134,7 @@ int cariBarang(const Barang data[], int jumlah, const string &kataKunci, int has
     return ketemu;
 }
 
-// Selection sort: untuk descending (terbesar dulu), ganti '<' menjadi '>'
+// Selection sort: untuk descending (terbesar dulu), ganti '<' menjadi '>' yang for tidak usah diubah
 void urutkanBarang(Barang data[], int jumlah, int kriteria)
 {
     for (int i = 0; i < jumlah - 1; i++) {
@@ -148,7 +148,7 @@ void urutkanBarang(Barang data[], int jumlah, int kriteria)
                     || (data[j].harga == data[terkecil].harga
                         && hurufKecil(data[j].nama) < hurufKecil(data[terkecil].nama));
             } else if (kriteria == URUT_STOK) {
-                lebihKecil = (data[j].stok < data[terkecil].stok)
+                lebihKecil = (data[j].stok > data[terkecil].stok)
                     || (data[j].stok == data[terkecil].stok
                         && hurufKecil(data[j].nama) < hurufKecil(data[terkecil].nama));
             } else {
@@ -231,7 +231,7 @@ bool prosesTransaksi(Barang data[], int jumlahBarang,
     baru.IdTransaksi = buatIdTransaksi(trx, jumlahTrx);
     baru.kodeBarang = data[idx].kode;
     baru.jumlah = qty;
-    // Jika dosen minta diskon (misal >= 5 unit), ubah totalHarga di sini dan samakan di perbaruiInfoPenjualan()
+    // Jika minta diskon (misal >= 5 unit), ubah totalHarga di sini dan samakan di perbaruiInfoPenjualan()
     baru.totalHarga = static_cast<long long>(data[idx].harga) * qty;
     baru.tglTransaksi = tgl;
 
