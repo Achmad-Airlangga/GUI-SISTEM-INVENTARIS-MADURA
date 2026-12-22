@@ -1,23 +1,37 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.19)
 project(inventaris LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets)
 
-set(CMAKE_AUTOMOC ON)  # otomatis proses signal & slot (Q_OBJECT)
-set(CMAKE_AUTOUIC ON)  # otomatis ubah mainwindow.ui jadi ui_mainwindow.h
+qt_standard_project_setup()
 
-find_package(Qt6 REQUIRED COMPONENTS Widgets)
-
-add_executable(inventaris
+qt_add_executable(inventaris
+    WIN32 MACOSX_BUNDLE
     main.cpp
-    data.cpp
-    berkas.cpp
     mainwindow.cpp
-    data.h
-    berkas.h
     mainwindow.h
     mainwindow.ui
+    data.h
+    data.cpp
+    berkas.h
+    berkas.cpp
 )
 
-target_link_libraries(inventaris PRIVATE Qt6::Widgets)
+target_link_libraries(inventaris
+    PRIVATE
+        Qt::Core
+        Qt::Widgets
+)
+
+install(TARGETS inventaris
+    BUNDLE DESTINATION .
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+)
+
+qt_generate_deploy_app_script(
+    TARGET inventaris
+    OUTPUT_SCRIPT deploy_script
+    NO_UNSUPPORTED_PLATFORM_ERROR
+)
+install(SCRIPT ${deploy_script})
