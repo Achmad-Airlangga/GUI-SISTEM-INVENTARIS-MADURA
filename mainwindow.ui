@@ -1,0 +1,797 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>760</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1000</width>
+    <height>650</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Sistem Inventaris Warung Madura</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="layoutUtama">
+    <property name="spacing">
+     <number>10</number>
+    </property>
+    <property name="leftMargin">
+     <number>14</number>
+    </property>
+    <property name="topMargin">
+     <number>12</number>
+    </property>
+    <property name="rightMargin">
+     <number>14</number>
+    </property>
+    <property name="bottomMargin">
+     <number>10</number>
+    </property>
+    <item>
+     <layout class="QHBoxLayout" name="barisJudul">
+      <item>
+       <layout class="QVBoxLayout" name="judulKiri">
+        <item>
+         <widget class="QLabel" name="lblJudul">
+          <property name="font">
+           <font>
+            <pointsize>16</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="text">
+           <string>Inventaris Warung Madura</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblSubjudul">
+          <property name="text">
+           <string>Kelola stok barang, cari &amp; urutkan data, serta catat penjualan.</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <spacer name="spacerJudul">
+        <property name="orientation">
+         <enum>Qt::Orientation::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnSimpanSemua">
+        <property name="text">
+         <string>Simpan Sekarang</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="barisStat">
+      <item>
+       <widget class="QGroupBox" name="groupStatJumlah">
+        <property name="title">
+         <string>Jenis Barang</string>
+        </property>
+        <layout class="QVBoxLayout" name="layoutStatJumlah">
+         <item>
+          <widget class="QLabel" name="lblJumlahBarang">
+           <property name="font">
+            <font>
+             <pointsize>11</pointsize>
+             <bold>true</bold>
+            </font>
+           </property>
+           <property name="text">
+            <string>-</string>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="groupStatNilai">
+        <property name="title">
+         <string>Total Nilai Stok</string>
+        </property>
+        <layout class="QVBoxLayout" name="layoutStatNilai">
+         <item>
+          <widget class="QLabel" name="lblTotalNilai">
+           <property name="font">
+            <font>
+             <pointsize>11</pointsize>
+             <bold>true</bold>
+            </font>
+           </property>
+           <property name="text">
+            <string>-</string>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="groupStatRata">
+        <property name="title">
+         <string>Rata-rata Harga</string>
+        </property>
+        <layout class="QVBoxLayout" name="layoutStatRata">
+         <item>
+          <widget class="QLabel" name="lblRataHarga">
+           <property name="font">
+            <font>
+             <pointsize>11</pointsize>
+             <bold>true</bold>
+            </font>
+           </property>
+           <property name="text">
+            <string>-</string>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="groupStatMahal">
+        <property name="title">
+         <string>Barang Termahal</string>
+        </property>
+        <layout class="QVBoxLayout" name="layoutStatMahal">
+         <item>
+          <widget class="QLabel" name="lblTermahal">
+           <property name="font">
+            <font>
+             <pointsize>11</pointsize>
+             <bold>true</bold>
+            </font>
+           </property>
+           <property name="text">
+            <string>-</string>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="groupStatKecil">
+        <property name="title">
+         <string>Stok Paling Sedikit</string>
+        </property>
+        <layout class="QVBoxLayout" name="layoutStatKecil">
+         <item>
+          <widget class="QLabel" name="lblStokTerkecil">
+           <property name="font">
+            <font>
+             <pointsize>11</pointsize>
+             <bold>true</bold>
+            </font>
+           </property>
+           <property name="text">
+            <string>-</string>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="barisIsi" stretch="1,0">
+      <item>
+       <layout class="QVBoxLayout" name="panelKiri">
+        <item>
+         <layout class="QHBoxLayout" name="barisCari" stretch="1,0">
+          <item>
+           <widget class="QLineEdit" name="txtCari">
+            <property name="placeholderText">
+             <string>Cari kode, nama, atau kategori...</string>
+            </property>
+            <property name="clearButtonEnabled">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="cmbUrut">
+            <item>
+             <property name="text">
+              <string>Urut: Nama</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Urut: Harga</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Urut: Stok</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="barisTombol">
+          <item>
+           <widget class="QPushButton" name="btnTambah">
+            <property name="text">
+             <string>+ Tambah Barang</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnUbah">
+            <property name="text">
+             <string>Ubah</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnHapus">
+            <property name="text">
+             <string>Delete</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="spacerTombol">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTabWidget" name="tabWidget">
+          <property name="currentIndex">
+           <number>0</number>
+          </property>
+          <widget class="QWidget" name="tabBarang">
+           <attribute name="title">
+            <string>Daftar Barang</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="layoutTabBarang">
+            <property name="leftMargin">
+             <number>4</number>
+            </property>
+            <property name="topMargin">
+             <number>4</number>
+            </property>
+            <property name="rightMargin">
+             <number>4</number>
+            </property>
+            <property name="bottomMargin">
+             <number>4</number>
+            </property>
+            <item>
+             <widget class="QTableWidget" name="tblBarang">
+              <property name="editTriggers">
+               <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+              </property>
+              <property name="alternatingRowColors">
+               <bool>true</bool>
+              </property>
+              <property name="selectionMode">
+               <enum>QAbstractItemView::SelectionMode::SingleSelection</enum>
+              </property>
+              <property name="selectionBehavior">
+               <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+              </property>
+              <attribute name="verticalHeaderVisible">
+               <bool>false</bool>
+              </attribute>
+              <column>
+               <property name="text">
+                <string>Kode</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Nama</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Kategori</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Harga</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Stok</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Min.</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Tgl Masuk</string>
+               </property>
+              </column>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="tabTransaksi">
+           <attribute name="title">
+            <string>Riwayat Penjualan</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="layoutTabTransaksi">
+            <property name="leftMargin">
+             <number>4</number>
+            </property>
+            <property name="topMargin">
+             <number>4</number>
+            </property>
+            <property name="rightMargin">
+             <number>4</number>
+            </property>
+            <property name="bottomMargin">
+             <number>4</number>
+            </property>
+            <item>
+             <widget class="QTableWidget" name="tblTransaksi">
+              <property name="editTriggers">
+               <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+              </property>
+              <property name="alternatingRowColors">
+               <bool>true</bool>
+              </property>
+              <property name="selectionMode">
+               <enum>QAbstractItemView::SelectionMode::SingleSelection</enum>
+              </property>
+              <property name="selectionBehavior">
+               <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+              </property>
+              <attribute name="verticalHeaderVisible">
+               <bool>false</bool>
+              </attribute>
+              <column>
+               <property name="text">
+                <string>ID</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Kode Barang</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Jumlah</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Total Harga</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Tanggal</string>
+               </property>
+              </column>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QScrollArea" name="scrollKanan">
+        <property name="minimumSize">
+         <size>
+          <width>330</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>380</width>
+          <height>16777215</height>
+         </size>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::NoFrame</enum>
+        </property>
+        <property name="widgetResizable">
+         <bool>true</bool>
+        </property>
+        <widget class="QWidget" name="scrollAreaWidgetContents">
+         <layout class="QVBoxLayout" name="panelKanan">
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>4</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <widget class="QGroupBox" name="grupFormBarang">
+            <property name="title">
+             <string>Tambah / Ubah Barang</string>
+            </property>
+            <layout class="QVBoxLayout" name="layoutFormGrup">
+             <item>
+              <layout class="QFormLayout" name="formBarang">
+               <item row="0" column="0">
+                <widget class="QLabel" name="lblKode">
+                 <property name="text">
+                  <string>Kode:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QLineEdit" name="txtKode">
+                 <property name="maxLength">
+                  <number>7</number>
+                 </property>
+                 <property name="placeholderText">
+                  <string>BRG001</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="lblNama">
+                 <property name="text">
+                  <string>Nama:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QLineEdit" name="txtNama">
+                 <property name="maxLength">
+                  <number>29</number>
+                 </property>
+                 <property name="placeholderText">
+                  <string>Nama barang</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="0">
+                <widget class="QLabel" name="lblKategori">
+                 <property name="text">
+                  <string>Kategori:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="1">
+                <widget class="QComboBox" name="cmbKategori">
+                 <property name="editable">
+                  <bool>true</bool>
+                 </property>
+                 <item>
+                  <property name="text">
+                   <string>Sembako</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Minuman</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Makanan</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Kebutuhan</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Rokok</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Obat</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Lainnya</string>
+                  </property>
+                 </item>
+                </widget>
+               </item>
+               <item row="3" column="0">
+                <widget class="QLabel" name="lblHarga">
+                 <property name="text">
+                  <string>Harga:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="1">
+                <widget class="QSpinBox" name="spnHarga">
+                 <property name="prefix">
+                  <string>Rp </string>
+                 </property>
+                 <property name="maximum">
+                  <number>100000000</number>
+                 </property>
+                 <property name="singleStep">
+                  <number>500</number>
+                 </property>
+                 <property name="groupSeparatorShown" stdset="0">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item row="4" column="0">
+                <widget class="QLabel" name="lblStok">
+                 <property name="text">
+                  <string>Stok:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="4" column="1">
+                <widget class="QSpinBox" name="spnStok">
+                 <property name="maximum">
+                  <number>10000</number>
+                 </property>
+                </widget>
+               </item>
+               <item row="5" column="0">
+                <widget class="QLabel" name="lblStokMin">
+                 <property name="text">
+                  <string>Stok Min.:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="5" column="1">
+                <widget class="QSpinBox" name="spnStokMin">
+                 <property name="maximum">
+                  <number>10000</number>
+                 </property>
+                </widget>
+               </item>
+               <item row="6" column="0">
+                <widget class="QLabel" name="lblTanggal">
+                 <property name="text">
+                  <string>Tgl Masuk:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="6" column="1">
+                <widget class="QDateEdit" name="dtTanggal">
+                 <property name="maximumDate">
+                  <date>
+                   <year>2100</year>
+                   <month>12</month>
+                   <day>31</day>
+                  </date>
+                 </property>
+                 <property name="minimumDate">
+                  <date>
+                   <year>2000</year>
+                   <month>1</month>
+                   <day>1</day>
+                  </date>
+                 </property>
+                 <property name="displayFormat">
+                  <string>dd MMM yyyy</string>
+                 </property>
+                 <property name="calendarPopup">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="tombolForm">
+               <item>
+                <widget class="QPushButton" name="btnSimpanBarang">
+                 <property name="text">
+                  <string>Simpan Barang</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="btnBatalForm">
+                 <property name="text">
+                  <string>Batal</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="grupJual">
+            <property name="title">
+             <string>Transaksi Penjualan</string>
+            </property>
+            <layout class="QVBoxLayout" name="layoutJual">
+             <item>
+              <layout class="QFormLayout" name="formJual">
+               <item row="0" column="0">
+                <widget class="QLabel" name="lblBarangJual">
+                 <property name="text">
+                  <string>Barang:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QComboBox" name="cmbBarangJual"/>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="lblJumlahJual">
+                 <property name="text">
+                  <string>Jumlah:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QSpinBox" name="spnJumlahJual">
+                 <property name="minimum">
+                  <number>1</number>
+                 </property>
+                 <property name="maximum">
+                  <number>10000</number>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QLabel" name="lblInfoJual">
+               <property name="text">
+                <string>-</string>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnJual">
+               <property name="text">
+                <string>Proses Penjualan</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="grupRestok">
+            <property name="title">
+             <string>Perlu Restok (Stok &lt;= Min.)</string>
+            </property>
+            <layout class="QVBoxLayout" name="layoutRestok">
+             <item>
+              <widget class="QTableWidget" name="tblRestok">
+               <property name="maximumSize">
+                <size>
+                 <width>16777215</width>
+                 <height>160</height>
+                </size>
+               </property>
+               <property name="editTriggers">
+                <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+               </property>
+               <property name="alternatingRowColors">
+                <bool>true</bool>
+               </property>
+               <property name="selectionMode">
+                <enum>QAbstractItemView::SelectionMode::SingleSelection</enum>
+               </property>
+               <property name="selectionBehavior">
+                <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+               </property>
+               <attribute name="verticalHeaderVisible">
+                <bool>false</bool>
+               </attribute>
+               <column>
+                <property name="text">
+                 <string>Nama Barang</string>
+                </property>
+               </column>
+               <column>
+                <property name="text">
+                 <string>Stok</string>
+                </property>
+               </column>
+               <column>
+                <property name="text">
+                 <string>Min.</string>
+                </property>
+               </column>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <spacer name="spacerKanan">
+            <property name="orientation">
+             <enum>Qt::Orientation::Vertical</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>20</width>
+              <height>40</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

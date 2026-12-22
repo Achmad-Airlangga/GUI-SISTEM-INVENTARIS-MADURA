@@ -1,0 +1,27 @@
+BRG001|Beras Premium 5kg|Sembako|75000|20||6|1|1|2026
+BRG002|Gula Pasir 1kg|Sembako|18000|35|5|2|1|2026
+BRG003|Minyak Goreng 1L|Sembako|19000|30|5|3|1|2026
+BRG004|Mie Instan Goreng|Makanan|3500|80|3|4|1|2026
+BRG005|Mie Instan Kuah|Makanan|3500|75|5|5|1|2026
+BRG006|Kopi Sachet|Minuman|1500|100|5|6|1|2026
+BRG007|Teh Celup|Minuman|9000|25|5|7|1|2026
+BRG008|Susu Kental Manis|Minuman|12500|18|4|8|1|2026
+BRG009|Sabun Mandi|Kebersihan|4500|40|5|9|1|2026
+BRG010|Sampo Sachet|Kebersihan|1000|90|5|10|1|2026
+BRG011|Pasta Gigi|Kebersihan|12000|22|6|11|1|2026
+BRG012|Deterjen Bubuk|Kebersihan|17000|15|5|12|1|2026
+BRG013|Air Mineral 600ml|Minuman|3000|60|3|13|1|2026
+BRG014|Rokok Filter|Kebutuhan|28000|12|3|14|1|2026
+BRG015|Korek Api|Kebutuhan|2500|45|5|15|1|2026
+BRG016|Biskuit Cokelat|Makanan|8500|28|5|16|1|2026
+BRG017|Kecap Manis|Sembako|14000|19|5|17|1|2026
+BRG018|Saus Sambal|Sembako|11000|21|5|18|1|2026
+BRG019|Tepung Terigu|Sembako|13000|24|5|19|1|2026
+BRG020|Telur Ayam|Sembako|30000|10|5|20|1|2026
+BRG021|Telur Ayam|TES|25000|5|5|6|5|2026
+BRG020|Saus Tiram|TES|15000|3|2|5|7|2025
+BRG022|Beng-Beng|TES|3000|6|3|7|1|2026
+BRG12345|Pelangi|TES|6969|6|6|9|1|2030
+BRG023|Mie Ayam|TES|1212|12|5|12|12|2500
+BRG020|Bawang Merah 500g|Sembako|22000|8|3|9|12|2026
+
