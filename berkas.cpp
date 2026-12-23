@@ -22,7 +22,7 @@ int pisahKolom(const string &baris, string kolom[], int maksKolom)
 }
 
 // Format 9 kolom: kode|nama|kategori|harga|stok|stokMinimum|hari|bulan|tahun
-// (Kalau tambah field baru di struct Barang, ubah angka 9 & urutan kolom di bacaBarang + simpanBarang)
+// Kal0 tambah field baru di struct Barang, ubah angka 9 & urutan kolom di bacaBarang + simpanBarang
 int bacaBarang(const string &namaFile, Barang data[], string &peringatan)
 {
     ifstream file(namaFile);
@@ -41,6 +41,7 @@ int bacaBarang(const string &namaFile, Barang data[], string &peringatan)
             continue;
         }
 
+        // pisahin kolom
         string kolom[9];
         if (pisahKolom(baris, kolom, 9) != 9) {
             peringatan += "barang.txt baris " + to_string(nomorBaris) + ": jumlah kolom harus 9.\n";

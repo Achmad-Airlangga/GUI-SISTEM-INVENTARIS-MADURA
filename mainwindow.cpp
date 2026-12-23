@@ -382,7 +382,6 @@ void MainWindow::perbaruiInfoPenjualan()
     ui->spnJumlahJual->setEnabled(b.stok > 0);
     ui->spnJumlahJual->setMaximum(b.stok > 0 ? b.stok : 1);
 
-    // Samakan rumus diskon di sini jika prosesTransaksi() diubah
     long long total = static_cast<long long>(b.harga) * ui->spnJumlahJual->value();
     ui->lblInfoJual->setText("Harga: " + formatRupiah(b.harga)
                              + " | Stok: " + QString::number(b.stok)

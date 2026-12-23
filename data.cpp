@@ -1,14 +1,12 @@
 #include "data.h"
 
-#include <cctype>
-
 bool angkaValid(const string &teks)
 {
     if (teks.empty() || teks.length() > 15) {
         return false;
     }
     for (int i = 0; i < (int)teks.length(); i++) {
-        if (!isdigit(static_cast<unsigned char>(teks[i]))) {
+        if (teks[i] < '0' || teks[i] > '9') {
             return false;
         }
     }
@@ -34,7 +32,9 @@ string hurufKecil(const string &teks)
 {
     string hasil = teks;
     for (int i = 0; i < (int)hasil.length(); i++) {
-        hasil[i] = static_cast<char>(tolower(static_cast<unsigned char>(hasil[i])));
+        if (hasil[i] >= 'A' && hasil[i] <= 'Z') {
+            hasil[i] = hasil[i] + 32; // jarak A ke a di tabel ASCII adalah 32
+        }
     }
     return hasil;
 }
@@ -51,13 +51,16 @@ bool barangValid(const Barang &b, string &alasan)
         alasan = "Kode harus 4 sampai 7 karakter (contoh: BRG001).";
         return false;
     }
-    // Ubah awalan kode di sini (dan cek juga prefix "brg" di berkas.cpp -> bacaTransaksi)
+    // kalo pengen ubah awalan kode di sini, cek juga "brg" di berkas.cpp -> bacaTransaksi
     if (b.kode.substr(0, 3) != "BRG") {
         alasan = "Kode harus diawali huruf besar BRG.";
         return false;
     }
     for (int i = 0; i < (int)b.kode.length(); i++) {
-        if (!isalnum(static_cast<unsigned char>(b.kode[i]))) {
+        char c = b.kode[i];
+        bool huruf = (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
+        bool angka = (c >= '0' && c <= '9');
+        if (!huruf && !angka) {
             alasan = "Kode hanya boleh berisi huruf dan angka.";
             return false;
         }
@@ -71,7 +74,7 @@ bool barangValid(const Barang &b, string &alasan)
         alasan = "Kategori wajib diisi dan maksimal 14 karakter.";
         return false;
     }
-    // Tanda '|' dan enter dilarang karena dipakai sebagai pemisah kolom/baris di barang.txt
+    // benda ini '|' dan enter dilarang, karna dipakai sebagai pemisah kolom/baris di barang.txt
     if (b.nama.find('|') != string::npos || b.nama.find('\n') != string::npos || b.nama.find('\r') != string::npos
         || b.kategori.find('|') != string::npos || b.kategori.find('\n') != string::npos || b.kategori.find('\r') != string::npos) {
         alasan = "Nama dan kategori tidak boleh mengandung tanda | atau enter.";
@@ -106,7 +109,6 @@ int cariDenganKode(const Barang data[], int jumlah, const string &kode)
     return -1;
 }
 
-// 'abaikan' melewati indeks barang yang sedang diedit agar tidak dianggap duplikat dengan dirinya sendiri (-1 saat tambah baru)
 int cariDenganNama(const Barang data[], int jumlah, const string &nama, int abaikan)
 {
     string target = hurufKecil(nama);
@@ -134,7 +136,7 @@ int cariBarang(const Barang data[], int jumlah, const string &kataKunci, int has
     return ketemu;
 }
 
-// Selection sort: untuk descending (terbesar dulu), ganti '<' menjadi '>' yang for tidak usah diubah
+// untuk ubah terbesar/terkecil ganti " < " menjadi " > " yang for tidak usah diubah
 void urutkanBarang(Barang data[], int jumlah, int kriteria)
 {
     for (int i = 0; i < jumlah - 1; i++) {
@@ -181,7 +183,6 @@ bool hapusBarang(Barang data[], int &jumlah, int indeks)
     return true;
 }
 
-// Cari nomor terbesar (bukan jumlahTrx+1) agar ID tidak bentrok walau ada baris transaksi yang dihapus manual
 string buatIdTransaksi(const Transaksi trx[], int jumlahTrx)
 {
     int nomorTerbesar = 0;
@@ -231,7 +232,6 @@ bool prosesTransaksi(Barang data[], int jumlahBarang,
     baru.IdTransaksi = buatIdTransaksi(trx, jumlahTrx);
     baru.kodeBarang = data[idx].kode;
     baru.jumlah = qty;
-    // Jika minta diskon (misal >= 5 unit), ubah totalHarga di sini dan samakan di perbaruiInfoPenjualan()
     baru.totalHarga = static_cast<long long>(data[idx].harga) * qty;
     baru.tglTransaksi = tgl;
 

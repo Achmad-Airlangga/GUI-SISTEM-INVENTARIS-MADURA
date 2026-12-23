@@ -4,7 +4,7 @@
 #include <string>
 using namespace std;
 
-// Batas data (ubah di sini kalau dosen minta ubah kapasitas/panjang/harga maks)
+// Batas data (ubah kapasitas/panjang/harga maks disini)
 const int MAKS_BARANG = 100;
 const int MAKS_TRX = 500;
 const int HARGA_MAKS = 100000000;
