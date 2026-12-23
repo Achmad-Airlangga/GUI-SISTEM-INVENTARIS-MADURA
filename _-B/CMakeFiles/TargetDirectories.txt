@@ -1,0 +1,9 @@
+/home/fpaizs/Documents/UAS DASPRO/GUI-SISTEM-INVENTARIS-MADURA/_-B/CMakeFiles/inventaris.dir
+/home/fpaizs/Documents/UAS DASPRO/GUI-SISTEM-INVENTARIS-MADURA/_-B/CMakeFiles/edit_cache.dir
+/home/fpaizs/Documents/UAS DASPRO/GUI-SISTEM-INVENTARIS-MADURA/_-B/CMakeFiles/rebuild_cache.dir
+/home/fpaizs/Documents/UAS DASPRO/GUI-SISTEM-INVENTARIS-MADURA/_-B/CMakeFiles/list_install_components.dir
+/home/fpaizs/Documents/UAS DASPRO/GUI-SISTEM-INVENTARIS-MADURA/_-B/CMakeFiles/install.dir
+/home/fpaizs/Documents/UAS DASPRO/GUI-SISTEM-INVENTARIS-MADURA/_-B/CMakeFiles/install/local.dir
+/home/fpaizs/Documents/UAS DASPRO/GUI-SISTEM-INVENTARIS-MADURA/_-B/CMakeFiles/install/strip.dir
+/home/fpaizs/Documents/UAS DASPRO/GUI-SISTEM-INVENTARIS-MADURA/_-B/CMakeFiles/inventaris_autogen_timestamp_deps.dir
+/home/fpaizs/Documents/UAS DASPRO/GUI-SISTEM-INVENTARIS-MADURA/_-B/CMakeFiles/inventaris_autogen.dir

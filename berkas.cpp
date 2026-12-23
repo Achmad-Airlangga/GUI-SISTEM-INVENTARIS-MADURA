@@ -2,6 +2,7 @@
 
 #include <fstream>
 
+// Memecah satu baris berformat delimiter '|' menjadi kolom-kolom teks.
 int pisahKolom(const string &baris, string kolom[], int maksKolom)
 {
     int jumlahKolom = 1;
@@ -22,7 +23,12 @@ int pisahKolom(const string &baris, string kolom[], int maksKolom)
 }
 
 // Format 9 kolom: kode|nama|kategori|harga|stok|stokMinimum|hari|bulan|tahun
+<<<<<<< HEAD
 // Kal0 tambah field baru di struct Barang, ubah angka 9 & urutan kolom di bacaBarang + simpanBarang
+=======
+// (Kalau tambah field baru di struct Barang, ubah angka 9 & urutan kolom di bacaBarang + simpanBarang)
+// Membaca barang dari file, melewati baris salah/duplikat, dan mengumpulkan peringatannya.
+>>>>>>> c04cac0 (woro woro)
 int bacaBarang(const string &namaFile, Barang data[], string &peringatan)
 {
     ifstream file(namaFile);
@@ -96,6 +102,7 @@ int bacaBarang(const string &namaFile, Barang data[], string &peringatan)
     return jumlah;
 }
 
+// Menulis seluruh data barang ke file dalam format sembilan kolom.
 bool simpanBarang(const string &namaFile, const Barang data[], int jumlah)
 {
     ofstream file(namaFile);
@@ -120,6 +127,7 @@ bool simpanBarang(const string &namaFile, const Barang data[], int jumlah)
 }
 
 // Format 7 kolom: id|kodeBarang|jumlah|totalHarga|hari|bulan|tahun
+// Membaca transaksi dari file dan melewati baris dengan format atau nilai yang tidak valid.
 int bacaTransaksi(const string &namaFile, Transaksi trx[], string &peringatan)
 {
     ifstream file(namaFile);
@@ -202,6 +210,7 @@ int bacaTransaksi(const string &namaFile, Transaksi trx[], string &peringatan)
     return jumlah;
 }
 
+// Menulis seluruh riwayat transaksi ke file dalam format tujuh kolom.
 bool simpanTransaksi(const string &namaFile, const Transaksi trx[], int jumlah)
 {
     ofstream file(namaFile);

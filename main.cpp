@@ -2,6 +2,7 @@
 
 #include <QApplication>
 
+// Menyiapkan aplikasi Qt, menampilkan jendela utama, dan menjalankan event loop.
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);

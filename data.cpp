@@ -1,5 +1,7 @@
 #include "data.h"
 
+// Memastikan teks hanya berisi angka dan panjangnya aman untuk dikonversi.
+// bool hanya punya 2 nilai true/false, jadi return false jika tidak valid, return true jika valid.
 bool angkaValid(const string &teks)
 {
     if (teks.empty() || teks.length() > 15) {
@@ -13,6 +15,7 @@ bool angkaValid(const string &teks)
     return true;
 }
 
+// Memeriksa hari, bulan, tahun, dan jumlah hari pada tahun kabisat.
 bool tanggalValid(int hari, int bulan, int tahun)
 {
     if (tahun < 2000 || tahun > 2100) return false;
@@ -28,6 +31,7 @@ bool tanggalValid(int hari, int bulan, int tahun)
     return (hari >= 1 && hari <= maksHari);
 }
 
+// Mengubah semua karakter teks menjadi huruf kecil untuk perbandingan.
 string hurufKecil(const string &teks)
 {
     string hasil = teks;
@@ -39,12 +43,14 @@ string hurufKecil(const string &teks)
     return hasil;
 }
 
+// Mencari kata kunci di dalam teks tanpa membedakan kapitalisasi.
 bool mengandung(const string &teks, const string &kunci)
 {
     if (kunci.empty()) return true;
     return hurufKecil(teks).find(hurufKecil(kunci)) != string::npos;
 }
 
+// Memvalidasi seluruh field barang dan mengisi alasan jika ada yang tidak sah.
 bool barangValid(const Barang &b, string &alasan)
 {
     if (b.kode.length() < 4 || (int)b.kode.length() > PANJANG_KODE_MAKS) {
@@ -98,6 +104,7 @@ bool barangValid(const Barang &b, string &alasan)
     return true;
 }
 
+// Mengembalikan indeks barang dengan kode yang sama, atau -1 jika tidak ditemukan.
 int cariDenganKode(const Barang data[], int jumlah, const string &kode)
 {
     string target = hurufKecil(kode);
@@ -109,6 +116,7 @@ int cariDenganKode(const Barang data[], int jumlah, const string &kode)
     return -1;
 }
 
+// 'abaikan' melewati indeks barang yang sedang diedit agar tidak dianggap duplikat dengan dirinya sendiri (-1 saat tambah baru)
 int cariDenganNama(const Barang data[], int jumlah, const string &nama, int abaikan)
 {
     string target = hurufKecil(nama);
@@ -120,6 +128,7 @@ int cariDenganNama(const Barang data[], int jumlah, const string &nama, int abai
     return -1;
 }
 
+// Mengumpulkan indeks barang yang kode, nama, atau kategorinya cocok dengan kata kunci.
 int cariBarang(const Barang data[], int jumlah, const string &kataKunci, int hasil[])
 {
     int ketemu = 0;
@@ -136,7 +145,7 @@ int cariBarang(const Barang data[], int jumlah, const string &kataKunci, int has
     return ketemu;
 }
 
-// untuk ubah terbesar/terkecil ganti " < " menjadi " > " yang for tidak usah diubah
+// Selection sort: untuk descending (terbesar dulu), ganti '<' menjadi '>'
 void urutkanBarang(Barang data[], int jumlah, int kriteria)
 {
     for (int i = 0; i < jumlah - 1; i++) {
@@ -170,6 +179,7 @@ void urutkanBarang(Barang data[], int jumlah, int kriteria)
     }
 }
 
+// Menghapus barang pada indeks tertentu dengan menggeser data setelahnya.
 bool hapusBarang(Barang data[], int &jumlah, int indeks)
 {
     if (indeks < 0 || indeks >= jumlah) {
@@ -183,6 +193,7 @@ bool hapusBarang(Barang data[], int &jumlah, int indeks)
     return true;
 }
 
+// Cari nomor terbesar (bukan jumlahTrx+1) agar ID tidak bentrok walau ada baris transaksi yang dihapus manual
 string buatIdTransaksi(const Transaksi trx[], int jumlahTrx)
 {
     int nomorTerbesar = 0;
@@ -209,6 +220,7 @@ string buatIdTransaksi(const Transaksi trx[], int jumlahTrx)
     return "TRX" + angka;
 }
 
+// Memvalidasi penjualan, mengurangi stok, lalu menambahkan catatan transaksi.
 bool prosesTransaksi(Barang data[], int jumlahBarang,
                      Transaksi trx[], int &jumlahTrx,
                      const string &kode, int qty,
@@ -243,6 +255,7 @@ bool prosesTransaksi(Barang data[], int jumlahBarang,
     return true;
 }
 
+// Menjumlahkan nilai seluruh stok berdasarkan harga satuan tiap barang.
 long long hitungTotalNilaiStok(const Barang data[], int jumlah)
 {
     long long total = 0;
@@ -252,6 +265,7 @@ long long hitungTotalNilaiStok(const Barang data[], int jumlah)
     return total;
 }
 
+// Menghitung rata-rata harga barang, atau nol jika belum ada barang.
 double hitungRataRataHarga(const Barang data[], int jumlah)
 {
     if (jumlah == 0) {
@@ -264,6 +278,7 @@ double hitungRataRataHarga(const Barang data[], int jumlah)
     return static_cast<double>(totalHarga) / jumlah;
 }
 
+// Mengumpulkan barang yang stoknya mencapai batas minimum dan mengurutkannya.
 int cariStokMenipis(const Barang data[], int jumlah, int hasil[])
 {
     int ketemu = 0;

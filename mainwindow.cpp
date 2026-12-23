@@ -7,7 +7,6 @@
 #include <QHeaderView>
 #include <QLineEdit>
 #include <QMessageBox>
-#include <QTableWidgetItem>
 
 QString formatTanggal(Tanggal t)
 {
